@@ -1,48 +1,32 @@
 import { useState, useEffect } from 'react'
+import { BrowserRouter ,Route, Routes } from 'react-router-dom'
+import Home from './components/home'
+import Register from './components/register'
+import Login from './components/login'
+import Logout from './components/logout'
+import Layout from './components/layout'
+
+
 
 function App() {
-  const [posts, setPosts] = useState([])   // state to store data
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    fetch(import.meta.env.VITE_API_URL + 'posts/')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok')
-        }
-        return response.json()
-      })
-      .then(data => {
-        setPosts(data)     // save data to state
-        setLoading(false)
-      })
-      .catch(error => {
-        setError(error.message)
-        setLoading(false)
-      })
-  }, [])
-
-  if (loading) return <p>Loading...</p>
-  if (error) return <p>Error: {error}</p>
 
   return (
-    <>
-      <h1>Hello Django</h1>
-      <p>This is a sample React application.</p>
+    <BrowserRouter> 
+      <Routes>
+        <Route path='/' element={<Layout/>}>
+          <Route index element={<Home/>}/>
+          <Route path='register' element={<Register/>}/>
+          <Route path='login' element={<Login/>}/>
+          <Route path='logout' element={<Logout/>}/>
+        </Route>
 
-      <h2>Posts</h2>
-      <ul>
-        {posts.map(post => (
-          <li key={post.id}>
-            <strong>{post.title}</strong> <br />
-            {post.content}
-          </li>
-        ))}
-      </ul>
-    </>
+
+
+     </Routes>    
+    </BrowserRouter>
   )
 }
 
 export default App
 
+ 
